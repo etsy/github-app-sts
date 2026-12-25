@@ -104,7 +104,7 @@ func (f *FileReader) readFile(ctx context.Context, url string, entry *fileCacheE
 	body, err := io.ReadAll(io.LimitReader(response.Body, maxResponseBytes))
 
 	if err != nil {
-		return fmt.Errorf("could read response body from GitHub: %w", err)
+		return fmt.Errorf("could not read response body from GitHub: %w", err)
 	}
 
 	if response.StatusCode == http.StatusNotModified {
